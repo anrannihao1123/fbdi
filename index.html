@@ -1,0 +1,966 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101b29"><title>FBDI · 项目组人格探索计划</title><style>
+:root{--ink:#eaf1ee;--muted:#a1b2ba;--bg:#101b29;--card:#192b38;--line:#344652;--mint:#b4f4d0;--gold:#f6cd8f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#28474a 0,transparent 55%),var(--bg);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);min-height:100vh}main{max-width:680px;margin:auto;padding:22px 20px 40px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 20px;margin-bottom:28px}header b{letter-spacing:.22em;font-size:18px}small,.muted{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--mint);font-weight:700}h1{font-size:clamp(32px,7vw,56px);line-height:1.15;letter-spacing:-.04em;margin:18px 0}h2{font-size:24px;line-height:1.45;margin:10px 0 20px}p{line-height:1.75;margin:10px 0 18px}button,a.btn{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px 20px;font-weight:650;text-align:center;display:inline-block;text-decoration:none;background:var(--mint);color:#142b27}button:disabled{opacity:.35;cursor:not-allowed}button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin:18px 0}.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#263e4a,#192b38)}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #b4f4d024;border-radius:50%;right:-75px;top:-65px;box-shadow:0 0 0 24px #b4f4d00c,0 0 0 48px #b4f4d00c;pointer-events:none}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0}.metrics div{border-top:1px solid var(--line);padding-top:13px}.metrics strong{display:block;font-size:24px;color:var(--gold)}.metrics small{font-size:12px}.wide{width:100%}.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.track{height:7px;background:#344652;border-radius:99px;overflow:hidden;margin:12px 0 25px}.track i{display:block;height:100%;background:var(--mint);transition:width .25s}.option{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0;background:#223541;color:var(--ink);text-align:left;border:1px solid var(--line);font-weight:500;line-height:1.5;padding:15px}.option.selected{background:#25483f;border-color:var(--mint)}.letter{display:grid;place-items:center;border-radius:8px;background:#122632;width:30px;height:30px;flex-shrink:0;color:var(--mint);font-size:13px}.questionnav{margin-top:25px}.result{text-align:center;background:linear-gradient(145deg,#284847,#192b38)}.symbol{display:grid;place-items:center;margin:24px auto;width:116px;height:116px;font-size:60px;border:1px solid #77a99c;border-radius:50%;background:#183331;box-shadow:0 0 0 9px #77a99c19}.result h1{font-size:38px}.result .quote{color:var(--gold);font-size:18px}.axis{margin:18px 0}.axis .row{font-size:13px}.axis .track{margin:8px 0 0;background:#506473;height:9px}.axis .track i{background:var(--mint)}.detail{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}.detail b{color:var(--mint)}.notice{font-size:13px;color:var(--muted);line-height:1.7}.consent{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6;margin:16px 0}.consent input{accent-color:var(--mint);width:18px;height:18px;flex:none}footer{text-align:center;font-size:12px;color:var(--muted);margin-top:30px}a{color:var(--mint)}.status{min-height:1.5em;margin:8px 0;color:var(--gold);font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button{flex:1;min-width:130px}.tag{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted)}@media(max-width:400px){main{padding:16px 14px 30px}.panel{padding:19px}.option{padding:12px}.metrics strong{font-size:21px}}
+</style></head><body><main><header><b>FBDI<span style="color:var(--mint)">.</span></b><small>TEAM / 01</small></header><section id="app"></section><footer>项目组人格探索计划 · 原创趣味测试<br>仅用于团建娱乐，不构成专业心理测评。</footer></main><script type="application/json" id="dataset">{
+  "axes": [
+    {
+      "name": "社交能量",
+      "left": "主动连接",
+      "right": "安静观察",
+      "codes": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "name": "行动节奏",
+      "left": "即刻行动",
+      "right": "谋定后动",
+      "codes": [
+        "Q",
+        "D"
+      ]
+    },
+    {
+      "name": "决策偏好",
+      "left": "理性分析",
+      "right": "感受协调",
+      "codes": [
+        "L",
+        "H"
+      ]
+    },
+    {
+      "name": "安排方式",
+      "left": "计划掌控",
+      "right": "随机应变",
+      "codes": [
+        "P",
+        "F"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "axis": 0,
+      "prompt": "团建刚集合，旁边站着几位不太熟悉的同事，你通常会？",
+      "options": [
+        {
+          "label": "更接近：主动找话题认识大家",
+          "score": 3
+        },
+        {
+          "label": "比较接近：主动找话题认识大家",
+          "score": 2
+        },
+        {
+          "label": "比较接近：先观察，等自然的交流机会",
+          "score": 1
+        },
+        {
+          "label": "更接近：先观察，等自然的交流机会",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "axis": 1,
+      "prompt": "团队游戏刚公布规则，大家可以先试一轮，你会？",
+      "options": [
+        {
+          "label": "更接近：先上手试试，边玩边调整",
+          "score": 3
+        },
+        {
+          "label": "比较接近：先上手试试，边玩边调整",
+          "score": 2
+        },
+        {
+          "label": "比较接近：先弄懂玩法，再开始尝试",
+          "score": 1
+        },
+        {
+          "label": "更接近：先弄懂玩法，再开始尝试",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "axis": 2,
+      "prompt": "两家餐厅都不错，但大家意见不一致，你更倾向？",
+      "options": [
+        {
+          "label": "更接近：比较价格、距离和菜品后决定",
+          "score": 3
+        },
+        {
+          "label": "比较接近：比较价格、距离和菜品后决定",
+          "score": 2
+        },
+        {
+          "label": "比较接近：了解大家的偏好，找都舒服的选择",
+          "score": 1
+        },
+        {
+          "label": "更接近：了解大家的偏好，找都舒服的选择",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "axis": 3,
+      "prompt": "周末团建有半天空闲时间，你希望？",
+      "options": [
+        {
+          "label": "更接近：提前安排大致路线和活动",
+          "score": 3
+        },
+        {
+          "label": "比较接近：提前安排大致路线和活动",
+          "score": 2
+        },
+        {
+          "label": "比较接近：到了现场再根据心情决定",
+          "score": 1
+        },
+        {
+          "label": "更接近：到了现场再根据心情决定",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "axis": 0,
+      "prompt": "热闹的聚餐结束后还有自由活动，你更想？",
+      "options": [
+        {
+          "label": "更接近：给自己一点安静休息的时间",
+          "score": 0
+        },
+        {
+          "label": "比较接近：给自己一点安静休息的时间",
+          "score": 1
+        },
+        {
+          "label": "比较接近：找几位同事继续聊聊",
+          "score": 2
+        },
+        {
+          "label": "更接近：找几位同事继续聊聊",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "axis": 1,
+      "prompt": "同事提出一个新活动，还没有尝试过，你更倾向？",
+      "options": [
+        {
+          "label": "更接近：先看看其他人怎么玩，了解后再试",
+          "score": 0
+        },
+        {
+          "label": "比较接近：先看看其他人怎么玩，了解后再试",
+          "score": 1
+        },
+        {
+          "label": "比较接近：尽快体验，发现问题再改",
+          "score": 2
+        },
+        {
+          "label": "更接近：尽快体验，发现问题再改",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "axis": 2,
+      "prompt": "朋友来找你讨论工作中的小烦恼，你往往先？",
+      "options": [
+        {
+          "label": "更接近：听听对方的感受和困扰",
+          "score": 0
+        },
+        {
+          "label": "比较接近：听听对方的感受和困扰",
+          "score": 1
+        },
+        {
+          "label": "比较接近：一起梳理原因和解决办法",
+          "score": 2
+        },
+        {
+          "label": "更接近：一起梳理原因和解决办法",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "axis": 3,
+      "prompt": "出发前一天，你如何准备自己的随身物品？",
+      "options": [
+        {
+          "label": "更接近：临出发时根据需要收拾",
+          "score": 0
+        },
+        {
+          "label": "比较接近：临出发时根据需要收拾",
+          "score": 1
+        },
+        {
+          "label": "比较接近：提前列清单并确认",
+          "score": 2
+        },
+        {
+          "label": "更接近：提前列清单并确认",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "axis": 0,
+      "prompt": "小组讨论中，你有一个尚不成熟的想法，你会？",
+      "options": [
+        {
+          "label": "更接近：先说出来，和大家一起完善",
+          "score": 3
+        },
+        {
+          "label": "比较接近：先说出来，和大家一起完善",
+          "score": 2
+        },
+        {
+          "label": "比较接近：先在心里整理，合适时再分享",
+          "score": 1
+        },
+        {
+          "label": "更接近：先在心里整理，合适时再分享",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "axis": 1,
+      "prompt": "工作中出现一个可以尝试的小优化，你更愿意？",
+      "options": [
+        {
+          "label": "更接近：先做个小范围尝试",
+          "score": 3
+        },
+        {
+          "label": "比较接近：先做个小范围尝试",
+          "score": 2
+        },
+        {
+          "label": "比较接近：先评估可行性，再决定是否尝试",
+          "score": 1
+        },
+        {
+          "label": "更接近：先评估可行性，再决定是否尝试",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "axis": 2,
+      "prompt": "游戏结束后讨论下一轮怎么配合，你更重视？",
+      "options": [
+        {
+          "label": "更接近：从规则和表现中找改进点",
+          "score": 3
+        },
+        {
+          "label": "比较接近：从规则和表现中找改进点",
+          "score": 2
+        },
+        {
+          "label": "比较接近：从队友的体验中找改进点",
+          "score": 1
+        },
+        {
+          "label": "更接近：从队友的体验中找改进点",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "axis": 3,
+      "prompt": "朋友约你去一个陌生城市玩一天，你更喜欢？",
+      "options": [
+        {
+          "label": "更接近：先确定几个必去地点",
+          "score": 3
+        },
+        {
+          "label": "比较接近：先确定几个必去地点",
+          "score": 2
+        },
+        {
+          "label": "比较接近：随走随看，保留更多自由",
+          "score": 1
+        },
+        {
+          "label": "更接近：随走随看，保留更多自由",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "axis": 0,
+      "prompt": "团队拍合照时，现场还需要一点互动，你更自然地？",
+      "options": [
+        {
+          "label": "更接近：在自己舒服的位置参与和观察",
+          "score": 0
+        },
+        {
+          "label": "比较接近：在自己舒服的位置参与和观察",
+          "score": 1
+        },
+        {
+          "label": "比较接近：加入互动，带动大家的参与感",
+          "score": 2
+        },
+        {
+          "label": "更接近：加入互动，带动大家的参与感",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "axis": 1,
+      "prompt": "组里临时需要选一个破冰游戏，你会？",
+      "options": [
+        {
+          "label": "更接近：先收集几个选择再提建议",
+          "score": 0
+        },
+        {
+          "label": "比较接近：先收集几个选择再提建议",
+          "score": 1
+        },
+        {
+          "label": "比较接近：先提一个可以马上玩的",
+          "score": 2
+        },
+        {
+          "label": "更接近：先提一个可以马上玩的",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "axis": 2,
+      "prompt": "有两种活动路线，一种更高效、一种更照顾少数人的偏好，你会先关注？",
+      "options": [
+        {
+          "label": "更接近：成员的接受度和体验",
+          "score": 0
+        },
+        {
+          "label": "比较接近：成员的接受度和体验",
+          "score": 1
+        },
+        {
+          "label": "比较接近：路线效率和实际可行性",
+          "score": 2
+        },
+        {
+          "label": "更接近：路线效率和实际可行性",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "axis": 3,
+      "prompt": "原定活动取消，但时间仍然充足，你更希望？",
+      "options": [
+        {
+          "label": "更接近：保留空白，随现场情况调整",
+          "score": 0
+        },
+        {
+          "label": "比较接近：保留空白，随现场情况调整",
+          "score": 1
+        },
+        {
+          "label": "比较接近：尽快确定新的时间表",
+          "score": 2
+        },
+        {
+          "label": "更接近：尽快确定新的时间表",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "axis": 0,
+      "prompt": "一个忙碌的工作日结束，你更容易通过什么恢复能量？",
+      "options": [
+        {
+          "label": "更接近：和熟悉的人聊天或一起活动",
+          "score": 3
+        },
+        {
+          "label": "比较接近：和熟悉的人聊天或一起活动",
+          "score": 2
+        },
+        {
+          "label": "比较接近：独处，做一些自己的事情",
+          "score": 1
+        },
+        {
+          "label": "更接近：独处，做一些自己的事情",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "axis": 1,
+      "prompt": "第一次尝试一个桌游策略，你更喜欢？",
+      "options": [
+        {
+          "label": "更接近：先选一种策略实际验证",
+          "score": 3
+        },
+        {
+          "label": "比较接近：先选一种策略实际验证",
+          "score": 2
+        },
+        {
+          "label": "比较接近：先推演几种可能再选择",
+          "score": 1
+        },
+        {
+          "label": "更接近：先推演几种可能再选择",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "axis": 2,
+      "prompt": "同事建议更换一个团队活动方案，你通常更关注？",
+      "options": [
+        {
+          "label": "更接近：新方案有哪些客观优势",
+          "score": 3
+        },
+        {
+          "label": "比较接近：新方案有哪些客观优势",
+          "score": 2
+        },
+        {
+          "label": "比较接近：改变会给参与者带来什么体验",
+          "score": 1
+        },
+        {
+          "label": "更接近：改变会给参与者带来什么体验",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "axis": 3,
+      "prompt": "做一个有弹性的小任务时，你更喜欢？",
+      "options": [
+        {
+          "label": "更接近：先确定步骤和完成时间",
+          "score": 3
+        },
+        {
+          "label": "比较接近：先确定步骤和完成时间",
+          "score": 2
+        },
+        {
+          "label": "比较接近：根据进展灵活决定下一步",
+          "score": 1
+        },
+        {
+          "label": "更接近：根据进展灵活决定下一步",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "axis": 0,
+      "prompt": "团建午餐时座位可以自由选择，你通常更喜欢？",
+      "options": [
+        {
+          "label": "更接近：坐在比较安静、方便深入聊天的位置",
+          "score": 0
+        },
+        {
+          "label": "比较接近：坐在比较安静、方便深入聊天的位置",
+          "score": 1
+        },
+        {
+          "label": "比较接近：坐在容易和多人交流的位置",
+          "score": 2
+        },
+        {
+          "label": "更接近：坐在容易和多人交流的位置",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "axis": 1,
+      "prompt": "有一个不太复杂的临时问题需要处理，你通常会？",
+      "options": [
+        {
+          "label": "更接近：先梳理信息再采取行动",
+          "score": 0
+        },
+        {
+          "label": "比较接近：先梳理信息再采取行动",
+          "score": 1
+        },
+        {
+          "label": "比较接近：先采取一个可逆的小行动",
+          "score": 2
+        },
+        {
+          "label": "更接近：先采取一个可逆的小行动",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "axis": 2,
+      "prompt": "两个同事对游戏规则产生分歧，你会先尝试？",
+      "options": [
+        {
+          "label": "更接近：理解双方在意的地方",
+          "score": 0
+        },
+        {
+          "label": "比较接近：理解双方在意的地方",
+          "score": 1
+        },
+        {
+          "label": "比较接近：厘清规则和争议点",
+          "score": 2
+        },
+        {
+          "label": "更接近：厘清规则和争议点",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "axis": 3,
+      "prompt": "一天的团建行程安排得比较满，你更喜欢？",
+      "options": [
+        {
+          "label": "更接近：允许喜欢的环节多停留一会",
+          "score": 0
+        },
+        {
+          "label": "比较接近：允许喜欢的环节多停留一会",
+          "score": 1
+        },
+        {
+          "label": "比较接近：明确每项活动的开始和结束时间",
+          "score": 2
+        },
+        {
+          "label": "更接近：明确每项活动的开始和结束时间",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "axis": 0,
+      "prompt": "团队活动需要自由组队时，你更容易？",
+      "options": [
+        {
+          "label": "更接近：主动邀请别人组队",
+          "score": 3
+        },
+        {
+          "label": "比较接近：主动邀请别人组队",
+          "score": 2
+        },
+        {
+          "label": "比较接近：等大家初步组好，再自然加入",
+          "score": 1
+        },
+        {
+          "label": "更接近：等大家初步组好，再自然加入",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "axis": 1,
+      "prompt": "有机会体验陌生的手工项目，你更愿意？",
+      "options": [
+        {
+          "label": "更接近：拿起材料，先动手体验",
+          "score": 3
+        },
+        {
+          "label": "比较接近：拿起材料，先动手体验",
+          "score": 2
+        },
+        {
+          "label": "比较接近：先看示范，掌握步骤再动手",
+          "score": 1
+        },
+        {
+          "label": "更接近：先看示范，掌握步骤再动手",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "axis": 2,
+      "prompt": "讨论下一次团建如何改进时，你更习惯？",
+      "options": [
+        {
+          "label": "更接近：根据实际反馈归纳可执行的改进",
+          "score": 3
+        },
+        {
+          "label": "比较接近：根据实际反馈归纳可执行的改进",
+          "score": 2
+        },
+        {
+          "label": "比较接近：关注不同人的感受和参与体验",
+          "score": 1
+        },
+        {
+          "label": "更接近：关注不同人的感受和参与体验",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "axis": 3,
+      "prompt": "朋友临时邀你参加一个不在计划内的活动，你会先？",
+      "options": [
+        {
+          "label": "更接近：看看能否和原安排协调",
+          "score": 3
+        },
+        {
+          "label": "比较接近：看看能否和原安排协调",
+          "score": 2
+        },
+        {
+          "label": "比较接近：根据当下兴趣灵活决定",
+          "score": 1
+        },
+        {
+          "label": "更接近：根据当下兴趣灵活决定",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "axis": 0,
+      "prompt": "团建结束后，你觉得哪种交流更让你自在？",
+      "options": [
+        {
+          "label": "更接近：和一两个人慢慢聊聊感受",
+          "score": 0
+        },
+        {
+          "label": "比较接近：和一两个人慢慢聊聊感受",
+          "score": 1
+        },
+        {
+          "label": "比较接近：几个人一起分享今天的趣事",
+          "score": 2
+        },
+        {
+          "label": "更接近：几个人一起分享今天的趣事",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "axis": 1,
+      "prompt": "面对一个没有标准答案的团队挑战，你会先？",
+      "options": [
+        {
+          "label": "更接近：整理几种可能性，选择后再推进",
+          "score": 0
+        },
+        {
+          "label": "比较接近：整理几种可能性，选择后再推进",
+          "score": 1
+        },
+        {
+          "label": "比较接近：做一个初步尝试，利用反馈推进",
+          "score": 2
+        },
+        {
+          "label": "更接近：做一个初步尝试，利用反馈推进",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "axis": 2,
+      "prompt": "为团队挑选纪念品时，你更重视？",
+      "options": [
+        {
+          "label": "更接近：纪念意义和大家收到时的感受",
+          "score": 0
+        },
+        {
+          "label": "比较接近：纪念意义和大家收到时的感受",
+          "score": 1
+        },
+        {
+          "label": "比较接近：实用性、质量和性价比",
+          "score": 2
+        },
+        {
+          "label": "更接近：实用性、质量和性价比",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "axis": 3,
+      "prompt": "结束团建前还有一小时，你更偏好？",
+      "options": [
+        {
+          "label": "更接近：保持开放，跟着现场节奏收尾",
+          "score": 0
+        },
+        {
+          "label": "比较接近：保持开放，跟着现场节奏收尾",
+          "score": 1
+        },
+        {
+          "label": "比较接近：提前确定最后一个活动及返程时间",
+          "score": 2
+        },
+        {
+          "label": "更接近：提前确定最后一个活动及返程时间",
+          "score": 3
+        }
+      ]
+    }
+  ],
+  "profiles": {
+    "AQLP": {
+      "code": "AQLP",
+      "name": "全场指挥官",
+      "en": "The Coordinator",
+      "emoji": "🧭",
+      "quote": "集合时间？路线？我来捋一捋。",
+      "description": "喜欢把讨论变成清晰的下一步，也乐于主动连接大家。",
+      "activity": "组织路线、协调分工",
+      "tip": "给临时的新点子留一点空间。",
+      "buddy": "OQHF"
+    },
+    "AQLF": {
+      "code": "AQLF",
+      "name": "极速执行官",
+      "en": "The Trailblazer",
+      "emoji": "⚡",
+      "quote": "先试试，说不定就成了。",
+      "description": "喜欢把想法迅速变成体验，遇到变化时也愿意调整。",
+      "activity": "启动小游戏、探索新玩法",
+      "tip": "行动前邀请队友确认一下节奏。",
+      "buddy": "ODHP"
+    },
+    "AQHP": {
+      "code": "AQHP",
+      "name": "人间气氛组",
+      "en": "The Spark",
+      "emoji": "🎉",
+      "quote": "大家准备好了吗？快乐出发！",
+      "description": "喜欢主动让大家加入活动，又愿意把流程安排得顺畅。",
+      "activity": "破冰互动、带动参与",
+      "tip": "不必每个人都用同一种方式参与。",
+      "buddy": "ODLF"
+    },
+    "AQHF": {
+      "code": "AQHF",
+      "name": "快乐发电机",
+      "en": "The Joymaker",
+      "emoji": "☀",
+      "quote": "有意思！要不要一起试试？",
+      "description": "乐于分享快乐、快速参与，偏爱轻松自由的互动。",
+      "activity": "即兴游戏、现场互动",
+      "tip": "也给喜欢安静的队友留些空间。",
+      "buddy": "ODLP"
+    },
+    "ADLP": {
+      "code": "ADLP",
+      "name": "策略导航员",
+      "en": "The Navigator",
+      "emoji": "🗺",
+      "quote": "我们先把地图和选择看一遍。",
+      "description": "享受和大家讨论，并倾向先梳理信息、再确定路线。",
+      "activity": "活动攻略、方案比较",
+      "tip": "信息不必完美，也可以开始体验。",
+      "buddy": "OQHF"
+    },
+    "ADLF": {
+      "code": "ADLF",
+      "name": "脑洞发动机",
+      "en": "The Inventor",
+      "emoji": "💡",
+      "quote": "还有没有第三种玩法？",
+      "description": "喜欢交换新点子，充分思考之后保留多种可能。",
+      "activity": "创意挑战、玩法创新",
+      "tip": "适时收束想法，给大家一个明确选择。",
+      "buddy": "OQHP"
+    },
+    "ADHP": {
+      "code": "ADHP",
+      "name": "团队粘合剂",
+      "en": "The Connector",
+      "emoji": "🤝",
+      "quote": "大家都舒服，才是真的好玩。",
+      "description": "愿意主动倾听，兼顾不同偏好，再把安排落实。",
+      "activity": "照顾参与感、组织协作",
+      "tip": "别忘了表达自己的偏好。",
+      "buddy": "OQLF"
+    },
+    "ADHF": {
+      "code": "ADHF",
+      "name": "故事收藏家",
+      "en": "The Storyteller",
+      "emoji": "📷",
+      "quote": "这个瞬间值得记下来。",
+      "description": "喜欢与人交流、理解不同观点，也享受旅途中的意外惊喜。",
+      "activity": "记录趣事、分享体验",
+      "tip": "适当确认集合时间，玩得更安心。",
+      "buddy": "OQLP"
+    },
+    "OQLP": {
+      "code": "OQLP",
+      "name": "细节工程师",
+      "en": "The Builder",
+      "emoji": "🧩",
+      "quote": "规则清楚了，我们开工吧。",
+      "description": "更享受专注地行动，把具体任务按自己的节奏做好。",
+      "activity": "动手挑战、整理物品",
+      "tip": "可以适当说出自己的思路。",
+      "buddy": "ADHF"
+    },
+    "OQLF": {
+      "code": "OQLF",
+      "name": "静音探索者",
+      "en": "The Explorer",
+      "emoji": "🔭",
+      "quote": "我先去看看，回来告诉你们。",
+      "description": "喜欢独立探索，遇到新鲜事愿意先试，也不拘泥于固定安排。",
+      "activity": "探索路线、尝试项目",
+      "tip": "临时行动前与队友同步去向。",
+      "buddy": "ADHP"
+    },
+    "OQHP": {
+      "code": "OQHP",
+      "name": "暖心补给站",
+      "en": "The Supporter",
+      "emoji": "🎒",
+      "quote": "水带了吗？我这儿还有。",
+      "description": "偏好安静参与，却愿意快速提供实际帮助，并把小事安排妥当。",
+      "activity": "物资准备、伙伴协作",
+      "tip": "照顾别人时也照顾自己的需求。",
+      "buddy": "ADLF"
+    },
+    "OQHF": {
+      "code": "OQHF",
+      "name": "佛系旅行家",
+      "en": "The Wanderer",
+      "emoji": "🌿",
+      "quote": "都挺好，开心就行。",
+      "description": "喜欢自在的节奏，乐于跟着现场体验，也愿意体谅其他人的选择。",
+      "activity": "自由活动、轻松陪伴",
+      "tip": "需要时主动表达自己的想法。",
+      "buddy": "ADLP"
+    },
+    "ODLP": {
+      "code": "ODLP",
+      "name": "风险预言家",
+      "en": "The Forecaster",
+      "emoji": "🔮",
+      "quote": "事情可以不发生，预案不能没有。",
+      "description": "习惯先观察、分析信息并提前安排，希望活动有清晰且安心的节奏。",
+      "activity": "天气路线确认、准备备选方案",
+      "tip": "不确定性不一定是坏事，允许适度惊喜。",
+      "buddy": "AQHF"
+    },
+    "ODLF": {
+      "code": "ODLF",
+      "name": "幕后军师",
+      "en": "The Strategist",
+      "emoji": "♟",
+      "quote": "我有一个思路，要不要听听？",
+      "description": "享受独立思考，在规则和信息中发现可能性，倾向保留灵活空间。",
+      "activity": "解谜挑战、策略建议",
+      "tip": "及时分享有用的发现。",
+      "buddy": "AQHP"
+    },
+    "ODHP": {
+      "code": "ODHP",
+      "name": "温柔守序者",
+      "en": "The Guardian",
+      "emoji": "🏕",
+      "quote": "慢慢来，我们一个都不落下。",
+      "description": "倾向细致观察他人的体验，在有序的安排中提供稳定支持。",
+      "activity": "行程提醒、照顾节奏",
+      "tip": "不必把所有照顾责任都揽给自己。",
+      "buddy": "AQLF"
+    },
+    "ODHF": {
+      "code": "ODHF",
+      "name": "松弛观察员",
+      "en": "The Observer",
+      "emoji": "🌙",
+      "quote": "我在这里，慢慢感受就很好。",
+      "description": "偏好安静、深入地体验，愿意理解他人的感受，也享受弹性空间。",
+      "activity": "发现小风景、深度交流",
+      "tip": "遇到喜欢的活动可以主动邀请伙伴。",
+      "buddy": "AQLP"
+    }
+  }
+}</script><script>
+'use strict';const D=JSON.parse(document.getElementById('dataset').textContent);const app=document.getElementById('app');const offline=true;let answers=Array(D.questions.length).fill(null),idx=0,result=null,busy=false;let token;const storageKey='fbdi-team-v1';try{token=localStorage.getItem(storageKey);if(!token){token=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(storageKey,token)}}catch(e){token=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}
+function go(){window.scrollTo(0,0)}function home(){app.innerHTML=`<div class="eyebrow">FUN BEHAVIORAL DISCOVERY INVENTORY</div><div class="panel hero"><span class="tag">项目组团建特别版</span><h1>工作有分工，<br>性格无标准<span style="color:var(--mint)">.</span></h1><p>每个人都有自己的节奏。发现你的团队隐藏身份，看看你在团建中会解锁什么有趣角色。</p><div class="metrics"><div><strong>32</strong><small>情景选择</small></div><div><strong>16</strong><small>趣味人格</small></div><div><strong>5–8</strong><small>预计分钟</small></div></div><button class="wide" id="start">开始探索 →</button></div><div class="panel"><b>怎么玩？</b><p class="muted">按照真实偏好选择，没有标准答案。不必填写姓名或手机号；结果只在当前浏览器生成，不上传个人数据。</p><small>${offline?'当前为个人测试版：无需登录，团队统计尚未开通。':'个人答题不会自动上传；提交前会再次征求同意。'}</small></div>`;document.getElementById('start').onclick=()=>{idx=0;question()};go()}
+function question(){let q=D.questions[idx];app.innerHTML=`<div class="row"><span class="eyebrow">DISCOVER YOUR STYLE</span><small>${String(idx+1).padStart(2,'0')} / ${D.questions.length}</small></div><div class="track"><i style="width:${(idx+1)/D.questions.length*100}%"></i></div><div class="panel"><small>选择最接近你平时行为的描述</small><h2>${q.prompt}</h2><div role="group" aria-label="答案选项">${q.options.map((o,i)=>`<button type="button" aria-pressed="${answers[idx]===o.score}" class="option ${answers[idx]===o.score?'selected':''}" data-option="${i}"><span class="letter">${'ABCD'[i]}</span><span>${o.label}</span></button>`).join('')}</div><div class="row questionnav"><button class="secondary" id="prev">${idx===0?'返回首页':'← 上一题'}</button><button id="next" ${answers[idx]===null?'disabled':''}>${idx===D.questions.length-1?'查看人格报告':'下一题 →'}</button></div></div><p class="notice">没有正确或错误的答案。选你真正偏好的方式，而不是你认为应该选择的方式。</p>`;app.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{answers[idx]=q.options[Number(b.dataset.option)].score;app.querySelectorAll('[data-option]').forEach(x=>{let yes=x===b;x.classList.toggle('selected',yes);x.setAttribute('aria-pressed',yes)});document.getElementById('next').disabled=false});document.getElementById('prev').onclick=()=>{if(idx===0)home();else{idx--;question()}};document.getElementById('next').onclick=()=>{if(answers[idx]===null)return;if(idx===D.questions.length-1){result=calculate(answers);showResult()}else{idx++;question()}};go()}
+function calculate(a){let totals=[0,0,0,0];D.questions.forEach((q,i)=>totals[q.axis]+=a[i]);let code=totals.map((v,i)=>D.axes[i].codes[v>=12?0:1]).join('');return {code,totals,percent:totals.map(v=>Math.round(v*100/24))}}
+function showResult(){let p=D.profiles[result.code];app.innerHTML=`<div class="eyebrow">YOUR TEAM IDENTITY / ${p.code}</div><div class="panel result"><div class="symbol" aria-hidden="true">${p.emoji}</div><small>${p.en.toUpperCase()}</small><h1>${p.name}</h1><p class="quote">“${p.quote}”</p><p>${p.description}</p></div><div class="panel"><h2>你的四维风格</h2>${D.axes.map((a,i)=>{let v=result.percent[i];return `<div class="axis"><div class="row"><span>${a.left} · ${v}%</span><span>${100-v}% · ${a.right}</span></div><div class="track" aria-label="${a.name}"><i style="width:${v}%"></i></div><small>${Math.abs(result.totals[i]-12)<=1?'接近中间：两种倾向均可能出现':a.name}</small></div>`}).join('')}<p class="notice">百分比为本题库的相对偏好得分，不是人口百分位或科学测评概率。临界值固定归入左侧，同时标记为混合倾向。</p></div><div class="panel"><h2>你的团建说明书</h2><div class="detail"><b>趣味活动偏好</b><p>${p.activity}</p></div><div class="detail"><b>相处小提示</b><p>${p.tip}</p></div><div class="detail"><b>趣味互补搭档</b><p>${D.profiles[p.buddy].emoji} ${D.profiles[p.buddy].name} · 仅为破冰游戏创意，不代表真实兼容度。</p></div><div class="actions"><button id="save">保存人格海报</button><button class="secondary" id="copy">复制分享文案</button></div><div class="status" id="sharemsg" role="status"></div></div><div class="panel"><h2>加入团队人格图谱</h2><p class="muted">自愿提交后，组织者只能查看汇总类型及平均维度得分。不提交不影响个人报告。</p>${offline?'<p class="notice">团队统计尚未开通，个人报告及海报功能可正常使用。</p>':'<label class="consent"><input type="checkbox" id="consent">我同意提交匿名浏览器编号、人格类型和维度得分用于本次团建统计（不提交姓名、手机号或原始答案，不同意也可正常使用）。</label><button class="wide" disabled id="submit">自愿加入团队统计</button><button class="secondary wide" style="margin-top:10px" id="withdraw">撤回本机已提交结果</button><div class="status" id="submitmsg" role="status"></div>'}</div><button class="secondary wide" id="again">重新测试</button>`;document.getElementById('save').onclick=()=>poster(p);document.getElementById('copy').onclick=async()=>{let txt=`我的 FBDI 团建身份：${p.name} ${p.emoji}\n“${p.quote}”\n仅供团建娱乐。`;try{await navigator.clipboard.writeText(txt);document.getElementById('sharemsg').textContent='分享文案已复制。'}catch(e){document.getElementById('sharemsg').textContent=txt}};document.getElementById('again').onclick=()=>{if(!busy&&confirm('重新测试将清空当前答题。已经提交的匿名结果不受影响，除非重新提交或撤回。')){answers.fill(null);idx=0;result=null;home()}};if(!offline){const box=document.getElementById('consent');const submit=document.getElementById('submit');box.onchange=()=>submit.disabled=!box.checked||busy;submit.onclick=()=>send(false);document.getElementById('withdraw').onclick=()=>send(true)}go()}
+async function send(remove){if(busy)return;busy=true;let m=document.getElementById('submitmsg'),b=document.getElementById('submit'),w=document.getElementById('withdraw'),c=document.getElementById('consent');b.disabled=w.disabled=true;m.textContent='正在处理…';try{let response=await fetch('/api/result',{method:remove?'DELETE':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(remove?{token}:{token,consent:true,totals:result.totals})});if(!response.ok)throw new Error('请求失败');m.textContent=remove?'已撤回本机的匿名结果。':'已加入团队统计！本机再次提交会覆盖之前的记录。';c.checked=false}catch(e){m.textContent='未能完成操作，请确认网站已正确部署并重试。'}finally{busy=false;b.disabled=!c.checked;w.disabled=false}}
+function poster(p){let c=document.createElement('canvas');c.width=900;c.height=1200;let x=c.getContext('2d'),g=x.createLinearGradient(0,0,900,1200);g.addColorStop(0,'#284847');g.addColorStop(1,'#101b29');x.fillStyle=g;x.fillRect(0,0,900,1200);x.strokeStyle='#78a89b';x.lineWidth=2;x.strokeRect(45,45,810,1110);x.textAlign='center';const t=(str,y,size,col='#eaf1ee',weight=500)=>{x.font=`${weight} ${size}px "Microsoft YaHei","PingFang SC",sans-serif`;x.fillStyle=col;x.fillText(str,450,y)};t('F B D I  /  TEAM PERSONALITY',125,26,'#b4f4d0',700);x.beginPath();x.arc(450,295,105,0,Math.PI*2);x.stroke();t(p.emoji,330,90);t(p.en.toUpperCase(),460,27,'#b4f4d0');t(p.name,545,72,'#fff',700);t(p.quote,615,30,'#f6cd8f');D.axes.forEach((a,i)=>{let y=700+i*91,v=result.percent[i];x.textAlign='left';x.font='26px sans-serif';x.fillStyle='#eaf1ee';x.fillText(`${a.left} ${v}%`,100,y);x.textAlign='right';x.fillText(`${100-v}% ${a.right}`,800,y);x.fillStyle='#526473';x.fillRect(100,y+15,700,10);x.fillStyle='#b4f4d0';x.fillRect(100,y+15,700*v/100,10);x.textAlign='center'});t('项目组人格探索计划 · 仅供团建娱乐',1105,24,'#a1b2ba');c.toBlob(blob=>{if(!blob)return;let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=`FBDI-${p.code}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);document.getElementById('sharemsg').textContent='已生成海报；若手机浏览器拦截下载，可截图保存。'},'image/png')}
+home();</script></body></html>
